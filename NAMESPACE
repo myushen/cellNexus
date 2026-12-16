@@ -26,70 +26,60 @@ importFrom(S4Vectors,
   metadata
 )
 importFrom(SingleCellExperiment,SingleCellExperiment)
-importFrom(SummarizedExperiment,
-  "assay<-",
-  "assayNames<-",
-  "assays<-",
-  "colData<-",
-  assay,
-  assayNames,
-  assays,
-  colData
-)
-importFrom(anndataR,
-  read_h5ad,
-  write_h5ad
-)
-importFrom(checkmate,
-  assert,
-  check_subset,
-  check_true
-)
-importFrom(cli,
-  cli_abort,
-  cli_alert_info,
-  cli_alert_success,
-  cli_alert_warning,
-  cli_progress_bar,
-  cli_progress_done,
-  cli_progress_update,
-  hash_sha256
-)
-importFrom(curl,
-  curl_fetch_memory,
-  curl_fetch_multi,
-  multi_download,
-  multi_run,
-  new_handle,
-  new_pool,
-  parse_headers_list
-)
-importFrom(dbplyr,
-  remote_con,
-  sql
-)
-importFrom(dplyr,
-  all_of,
-  any_of,
-  as_tibble,
-  collect,
-  contains,
-  distinct,
-  filter,
-  group_by,
-  group_split,
-  inner_join,
-  left_join,
-  matches,
-  mutate,
-  n_distinct,
-  pull,
-  select,
-  slice_sample,
-  summarise,
-  tbl,
-  transmute
-)
+importFrom(SummarizedExperiment,"assay<-")
+importFrom(SummarizedExperiment,"assayNames<-")
+importFrom(SummarizedExperiment,"assays<-")
+importFrom(SummarizedExperiment,"colData<-")
+importFrom(SummarizedExperiment,assay)
+importFrom(SummarizedExperiment,assayNames)
+importFrom(SummarizedExperiment,assays)
+importFrom(SummarizedExperiment,colData)
+importFrom(HDF5Array,H5SparseMatrix)
+importFrom(HDF5Array,HDF5Array)
+importFrom(anndataR,read_h5ad)
+importFrom(anndataR,write_h5ad)
+importFrom(rhdf5,h5read)
+importFrom(rhdf5,h5readAttributes)
+importFrom(checkmate,assert)
+importFrom(checkmate,check_subset)
+importFrom(checkmate,check_true)
+importFrom(cli,cli_abort)
+importFrom(cli,cli_alert_info)
+importFrom(cli,cli_alert_success)
+importFrom(cli,cli_alert_warning)
+importFrom(cli,cli_progress_bar)
+importFrom(cli,cli_progress_done)
+importFrom(cli,cli_progress_update)
+importFrom(cli,hash_sha256)
+importFrom(curl,curl_fetch_memory)
+importFrom(curl,curl_fetch_multi)
+importFrom(curl,multi_download)
+importFrom(curl,multi_run)
+importFrom(curl,new_handle)
+importFrom(curl,new_pool)
+importFrom(curl,parse_headers_list)
+importFrom(dbplyr,remote_con)
+importFrom(dbplyr,sql)
+importFrom(dplyr,all_of)
+importFrom(dplyr,any_of)
+importFrom(dplyr,as_tibble)
+importFrom(dplyr,collect)
+importFrom(dplyr,contains)
+importFrom(dplyr,distinct)
+importFrom(dplyr,filter)
+importFrom(dplyr,group_by)
+importFrom(dplyr,group_split)
+importFrom(dplyr,inner_join)
+importFrom(dplyr,left_join)
+importFrom(dplyr,matches)
+importFrom(dplyr,mutate)
+importFrom(dplyr,n_distinct)
+importFrom(dplyr,pull)
+importFrom(dplyr,select)
+importFrom(dplyr,slice_sample)
+importFrom(dplyr,summarise)
+importFrom(dplyr,tbl)
+importFrom(dplyr,transmute)
 importFrom(duckdb,duckdb)
 importFrom(glue,
   glue,
@@ -169,11 +159,7 @@ importFrom(shinyWidgets,
   pickerOptions
 )
 importFrom(tibble,column_to_rownames)
-importFrom(tools,
-  R_user_dir,
-  md5sum
-)
-importFrom(utils,
-  head,
-  packageName
-)
+importFrom(tools,R_user_dir)
+importFrom(tools,md5sum)
+importFrom(utils,head)
+importFrom(utils,packageName)

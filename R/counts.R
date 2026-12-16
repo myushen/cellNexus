@@ -614,6 +614,15 @@ get_metacell <- function(data,
         dropped_counter = cell_drop_state,
         coldata_columns = coldata_columns
       )
+      # anndataR stores the single assay matrix in assay "X" and records the original name
+      # in metadata$X_name. Rename the assay to the match H5AD assay name.
+      if (identical(assayNames(res)[1], "X")) {
+        x_name <- S4Vectors::metadata(res)[["X_name"]]
+        assayNames(res)[1] <- if (!is.null(x_name) && nzchar(x_name)) x_name else current_assay
+      }
+      meta <- S4Vectors::metadata(res)
+      meta[["X_name"]] <- NULL
+      S4Vectors::metadata(res) <- meta
       cli_progress_update(id = pb)
       res
     })
@@ -798,6 +807,7 @@ validate_data <- function(
 #' @importFrom utils head
 #' @importFrom cli cli_alert_warning cli_abort
 #' @importFrom glue glue
+#' @importFrom anndataR read_h5ad
 #' @keywords internal
 #' @noRd
 group_to_data_container <- function(i, df, dir_prefix, features, grouping_column,
@@ -814,7 +824,16 @@ group_to_data_container <- function(i, df, dir_prefix, features, grouping_column
     ))
   }
 
-  experiment <- read_h5ad_as_sce(experiment_path)
+  experiment <- tryCatch(
+    anndataR::read_h5ad(experiment_path, as = "SingleCellExperiment"),
+    error = function(e) {
+      # Fallback for H5AD files whose encoding-type attributes are missing
+      # (e.g. rank files written by older anndata/zellkonverter versions).
+      # anndataR's switch(type, ...) crashes when 'type' is NULL; use
+      # HDF5Array + rhdf5 to build a minimal SCE directly.
+      .read_h5ad_rhdf5(experiment_path)
+    }
+  )
 
   # Fix for https://github.com/tidyverse/dplyr/issues/6746
   force(i)

@@ -195,7 +195,10 @@ update_unharmonised <- function(unharmonised_parquet_dir, ...) {
 #' }
 hdf5_to_anndata <- function(input_directory, output_directory) {
   dir.create(output_directory, showWarnings = FALSE)
+<<<<<<< HEAD
   # This is a quick utility script to convert the SCE files into AnnData format for use in Python
+=======
+>>>>>>> d09186f (unit test pass for all counts except rank)
   list.dirs(input_directory)[-1] |>
     purrr::map_chr(function(sce_dir) {
       cli::cli_alert_info("Processing {sce_dir}.")
@@ -206,8 +209,22 @@ hdf5_to_anndata <- function(input_directory, output_directory) {
       if (file.exists(out_path)) {
         cli::cli_alert_info("{out_path} already exists. Skipping")
       } else {
+<<<<<<< HEAD
         HDF5Array::loadHDF5SummarizedExperiment(sce_dir) |>
           write_sce_as_h5ad(out_path)
+=======
+        sce <- HDF5Array::loadHDF5SummarizedExperiment(sce_dir)
+        single_column <- length(colnames(sce)) == 1
+        if (single_column) {
+          # Hack, so that single-column SCEs will convert
+          # correctly
+          cli::cli_alert_info(
+            "{sce_dir} has only 1 column. Duplicating column."
+          )
+          sce <- cbind(sce, sce)
+        }
+        anndataR::write_h5ad(sce, out_path, compression = "gzip")
+>>>>>>> d09186f (unit test pass for all counts except rank)
       }
       out_path
     }, .progress = "Converting files")
@@ -427,6 +444,7 @@ duckdb_write_parquet <- function(.tbl_sql,
 #'
 #' @return Called for its side effect of writing an `.h5ad` file.
 #' @inheritDotParams anndataR::write_h5ad
+#' @importFrom anndataR write_h5ad
 #' @keywords internal
 #' @noRd
 save_sce_as_h5ad <- function(sce, path, ...) {
@@ -441,31 +459,7 @@ save_sce_as_h5ad <- function(sce, path, ...) {
       duplicate_single_column_assay()
   }
 
-  sce |>
-    write_sce_as_h5ad(path, compression = "gzip", ...)
-}
-
-#' Write a SingleCellExperiment to H5AD in the cellNexus layout
-#'
-#' The first assay is written to `X` and its name is recorded in `uns$X_name`,
-#' matching the layout read back by `read_h5ad_as_sce()`. Remaining assays are
-#' written as layers.
-#'
-#' @param sce A `SingleCellExperiment` object.
-#' @param path Output file path for the `.h5ad` file.
-#' @param ... Additional arguments passed to [anndataR::write_h5ad()].
-#' @return Called for its side effect of writing an `.h5ad` file.
-#' @importFrom anndataR write_h5ad
-#' @importFrom SummarizedExperiment assayNames
-#' @importFrom S4Vectors metadata<-
-#' @keywords internal
-#' @noRd
-write_sce_as_h5ad <- function(sce, path, ...) {
-  x_name <- assayNames(sce)[[1L]]
-  metadata(sce)$X_name <- x_name
-
-  sce |>
-    write_h5ad(path, x_mapping = x_name, ...)
+  anndataR::write_h5ad(sce, path, compression = "gzip", ...)
 }
 
 #' Synchronize metadata assay files with remote repository

@@ -200,7 +200,7 @@ test_that("get_SingleCellExperiment() assigns the right cell ID to each cell", {
   # Load the SCE from cache directly
   assay_1 <- cellNexus:::get_default_cache_dir() |>
     file.path(atlas_id, "counts", file_id_cellNexus_single_cell) |>
-    anndataR::read_h5ad(as = "SingleCellExperiment", x_mapping = "counts") |>
+    anndataR::read_h5ad(as = "SingleCellExperiment") |>
     assay("counts") |>
     as.matrix()
 
