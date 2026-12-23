@@ -18,9 +18,10 @@ al.,2026](https://www.biorxiv.org/content/10.64898/2026.04.14.718336v3)
 - databases:
 
   A character vector of atlas aliases or raw parquet filenames.
-  Recognised aliases are `"hca_2024"` Raw filenames (e.g.
-  `"atlas_versions.parquet"`) are passed through unchanged and are
-  intended for internal package use.
+  Recognised aliases are `"hca_2024"`, `"hca_2025"`, `"hta_2026"`,
+  `"scTME_2026"`, and `"prostate_2026"`. Raw filenames (e.g.
+  `"atlas_versions.parquet"` or `"prostate_metadata.v0.3.4.parquet"`)
+  are passed through unchanged.
 
 ## Value
 
